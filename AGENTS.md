@@ -6,7 +6,7 @@ siropkin.github.io/offer-radar/ 301-redirects there — always verify with `curl
 
 ## The one hard rule: anonymization
 
-This repo is PUBLIC. The private source of truth — `~/recruiter-offers.md` —
+This repo is PUBLIC. The private source of truth — `~/_memory/offer-radar/private/recruiter-offers.md` —
 contains recruiter **names and emails** and must NEVER be copied into this repo.
 
 Data that makes it into `index.html`:
@@ -21,7 +21,7 @@ If a recruiter's identity is the interesting part of the story, it stays out.
 
 ## Updating with new offers
 
-1. Read new rows from `~/recruiter-offers.md` (the private log, both Gmail and
+1. Read new rows from `~/_memory/offer-radar/private/recruiter-offers.md` (the private log, both Gmail and
    LinkedIn sections — `f` = first contact date, not the follow-up).
 2. Strip recruiter names/emails; keep everything else.
 3. Append rows to the `DATA` array in `index.html`. One offer = one object:
