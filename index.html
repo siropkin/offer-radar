@@ -239,6 +239,17 @@ td .off{color:var(--ink-2); max-width:44ch; display:block}
   </figure>
 </section>
 
+<section>
+  <h2>Salaries</h2>
+  <p class="lead">Average advertised base over time, where a pitch names one. Most don't — but <b>the ones that do got pricier with the AI wave</b>.</p>
+  <figure class="panel">
+    <h3>Average advertised base over time</h3>
+    <p class="pl">avg midpoint of stated ranges, $K · faded = a single pitch · – = none stated · hover a bar for the offers</p>
+    <div id="base"></div>
+    <figcaption id="base-note"></figcaption>
+  </figure>
+</section>
+
 <div class="cols">
   <section>
     <h2>Fields</h2>
@@ -673,12 +684,54 @@ function drawRemote(){
     '<span class="chip"><span class="dot'+(col==="url(#hx)"?" hatch":"")+'"'+(col==="url(#hx)"?"":' style="background:'+col+'"')+'></span>'+c+" "+tot[c]+'</span>').join("");
 }
 
+/* ---- advertised base over time: avg midpoint of the stated ranges per bin (same bins and eras as above) ---- */
+function drawBase(){
+  const mid = x => (x.base[0]+x.base[1])/2;
+  const avg = rs => Math.round(rs.reduce((s,x)=>s+mid(x),0)/rs.length);
+  const range = x => money(x.base[0])+(x.base[1] > x.base[0] ? "–"+money(x.base[1]) : "");
+  const bins = new Map();
+  DATA.forEach(x => { const m = mk(x.d); (bins.get(m) || bins.set(m,[]).get(m)).push(x); });
+  const keys = [...bins.keys()].sort();
+  const stated = k => bins.get(k).filter(x=>x.base);
+  const W = QBIN ? 460 : 940, H = QBIN ? 300 : 224, padL = 8, padB = 48, top = 48; // 48: the top label clears the era titles
+  const max = Math.max(...keys.map(k => stated(k).length ? avg(stated(k)) : 0));
+  const bw = (W - padL*2) / keys.length;
+  let bars = "", labels = "";
+  keys.forEach((k,i) => {
+    const rs = stated(k), x = padL + i*bw + 4, w = bw - 8, cx = (x+w/2).toFixed(1);
+    if (rs.length) {
+      const a = avg(rs), h = a / max * (H - top - padB);
+      bars += '<g class="rbar" data-m="'+k+'">'+
+        '<rect x="'+x.toFixed(1)+'" y="'+(H-padB-h).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" fill="var(--accent)"'+(rs.length === 1 ? ' fill-opacity=".45"' : '')+'/>'+
+        '<rect x="'+(padL+i*bw).toFixed(1)+'" y="'+top+'" width="'+bw.toFixed(1)+'" height="'+(H-padB-top)+'" fill="transparent"/></g>'+
+        '<text class="blab" x="'+cx+'" y="'+(H-padB-h-7).toFixed(1)+'" text-anchor="middle">'+a+'</text>';
+    } else bars += '<text class="tick" x="'+cx+'" y="'+(H-padB-7)+'" text-anchor="middle">–</text>'; // no base stated: not a zero
+    labels += '<text class="tick tick-strong" x="'+cx+'" y="'+(H-padB+18)+'" text-anchor="middle">'+qlab(k)+'</text>';
+    if (i===0 || k.endsWith("-01") || /-Q1$/.test(k))
+      labels += '<text class="tick" x="'+cx+'" y="'+(H-padB+32)+'" text-anchor="middle">’'+k.slice(2,4)+'</text>';
+  });
+  $("#base").innerHTML =
+    '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Average advertised base over time in thousands of dollars, shaded by era">'+
+    '<line class="base" x1="0" y1="'+(H-padB)+'" x2="'+W+'" y2="'+(H-padB)+'"/>'+eraSvg(keys,padL,bw,H,padB)+bars+labels+'</svg>';
+  $("#base").querySelectorAll("g.rbar").forEach(g => {
+    const m = g.dataset.m, rs = stated(m);
+    g.addEventListener("mousemove", e => tip("<b>"+binlab(m)+"</b> · avg "+money(avg(rs))+"<br>"+rs.length+" of "+bins.get(m).length+" offers state a base<br>"+
+      rs.map(x => x.co+' <span style="white-space:nowrap">'+range(x)+'</span>').join("<br>"), e.clientX, e.clientY));
+    g.addEventListener("mouseleave", untip);
+  });
+  const all = DATA.filter(x=>x.base), yrs = {};
+  all.forEach(x => (yrs[x.d.slice(0,4)] = yrs[x.d.slice(0,4)] || []).push(x));
+  $("#base-note").textContent = all.length+" of "+DATA.length+" offers state a base · avg by year: "+
+    Object.keys(yrs).sort().map(y => "’"+y.slice(2)+" "+money(avg(yrs[y]))+" ("+yrs[y].length+")").join(" · ");
+}
+
 /* ---- draw time charts now, and again whenever the mobile breakpoint flips ---- */
 drawCadence();
 drawRemote();
+drawBase();
 addEventListener("resize", () => {
   const q = matchMedia('(max-width: 700px)').matches;
-  if (q !== QBIN) { QBIN = q; untip(); drawCadence(); drawRemote(); }
+  if (q !== QBIN) { QBIN = q; untip(); drawCadence(); drawRemote(); drawBase(); }
 });
 
 /* ---- fields horizontal bars (count-desc) ---- */
