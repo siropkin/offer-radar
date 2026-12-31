@@ -211,7 +211,7 @@ td .off{color:var(--ink-2); max-width:44ch; display:block}
     <h1>Offer Radar</h1>
     <p class="sub">Every pitch that landed in my inbox, logged — all <span id="na"></span> answered, <b>one accepted</b>. Recruiters anonymized; the offers speak for themselves.</p>
   </div>
-  <div class="stamp">updated 2026-12-29</div>
+  <div class="stamp">updated 2026-12-30</div>
 </header>
 
 <div class="tiles" id="tiles"></div>
@@ -292,7 +292,7 @@ td .off{color:var(--ink-2); max-width:44ch; display:block}
 </section>
 
 <footer class="foot">
-  <span><strong>Want to make me an offer?</strong> That's the one pitch this page hasn't received yet — <a href="https://srdkn.com" style="color:var(--ink-2); text-decoration:underline; text-underline-offset:3px">srdkn.com</a>.</span>
+  <span>More of my projects: <a href="https://srdkn.com" style="color:var(--ink-2); text-decoration:underline; text-underline-offset:3px">srdkn.com</a>.</span>
 </footer>
 
 </div>
@@ -385,7 +385,7 @@ const DATA = [
  {d:"2025-07-03", co:"Incedo", f:"Staffing & contract", ch:"linkedin", loc:"South San Francisco", off:"Full Stack Lead", base:null, pings:1},
  {d:"2025-07-08", co:"Unnamed stealth AI startup ($30M, a16z)", f:"AI agents & automation", ch:"linkedin", loc:"Mountain View", off:"Senior/Staff/Principal Frontend — 18-person team, ex-Google/Coinbase/Twitter; consumer AI apps, 4 days/wk onsite", base:null, pings:3},
  {d:"2025-07-08", co:"Amazon", f:"Big tech & fintech", ch:"linkedin", loc:null, off:"Sr. Delivery Consultant (Migration) — AWS recruiter outreach", base:null, pings:2},
- {d:"2025-07-10", co:"Clera", f:"AI agents & automation", ch:"gmail", loc:null, off:"Founder chat about an AI product role — passed (pitch email since deleted)", base:null, pings:2},
+ {d:"2025-07-10", co:"Clera", f:"AI agents & automation", ch:"gmail", loc:null, off:"'Chat w/ founder' email pitch for an AI product role — passed, no call (pitch email since deleted)", base:null, pings:2},
  {d:"2025-07-13", co:"Sevco", f:"Security startups", ch:"gmail", loc:null, off:"Principal/Lead UI Engineer — passed Jul 14; Verkada offer signed Jul 9", base:null, pings:1},
  {d:"2025-07-30", co:"Unnamed client (Sr Full Stack contract)", f:"Unnamed client", ch:"linkedin", loc:"remote", off:"Senior Full Stack Engineer, long-term contract — Playwright/AppSync/Dynamo/Lambda/React", base:null, pings:1},
  {d:"2025-09-19", co:"Unnamed client (Tech Support Eng, contract)", f:"Unnamed client", ch:"linkedin", loc:"Santa Clara CA", off:"Technical Support Engineer — Integrations, 12-month hybrid contract; $40–46/hr W2", base:null, pings:1},
@@ -420,7 +420,7 @@ const DATA = [
  {d:"2026-04-15", co:"Cypress Group client", f:"Unnamed client", ch:"linkedin", loc:null, off:"Senior/Staff Frontend — real-time collaborative document-editing platform", base:null, pings:2},
  {d:"2026-04-15", co:"Unnamed client (Founding Full-Stack)", f:"Unnamed client", ch:"linkedin", loc:"SF", off:"Founding Full-Stack Engineer — $190–220K + benefits, remote or onsite", base:[190, 220], pings:3},
  {d:"2026-04-17", co:"Unnamed decisioning/automation co", f:"AI agents & automation", ch:"linkedin", loc:"SF", off:"Founding Full Stack Engineer (TypeScript/Product), 0→1 build — $280–320K + equity, onsite", base:[280, 320], pings:2},
- {d:"2026-04-17", co:"Clera (2nd round)", f:"AI agents & automation", ch:"gmail", loc:null, off:"Second founder-chat round (pitch email since deleted)", base:null, pings:1},
+ {d:"2026-04-17", co:"Clera (2nd pitch)", f:"AI agents & automation", ch:"gmail", loc:null, off:"Second 'Chat w/ founder' email pitch — no call (pitch email since deleted)", base:null, pings:1},
  {d:"2026-04-25", co:"Retell AI", f:"AI agents & automation", ch:"linkedin", loc:"Redwood City", off:"Senior Software Engineers — voice agents / digital workers; profitable hypergrowth; 6-day schedule (5 onsite / 1 remote)", base:null, pings:2},
  {d:"2026-04-25", co:"Unnamed client (personal intro)", f:"Unnamed client", ch:"gmail", loc:null, off:"Recruiter outreach, personal-intro thread (pitch email since deleted)", base:null, pings:1},
  {d:"2026-04-30", co:"Replit", f:"AI agents & automation", ch:"linkedin", loc:"Foster City", off:"Sr/Staff Engineer, enterprise products — $9B Series D, 400M+ ARR, 40M+ developers, 60 engineers, 3 days/wk hybrid", base:null, pings:2},
@@ -534,10 +534,10 @@ function untip(){ TIP.style.opacity = 0; }
 
 /* ---- eras: the narrative arc, drawn as shaded bands on the monthly charts ---- */
 const ERAS = [
-  ["2023-06","2024-12","the quiet years","DC-area contract years"],
+  ["2023-11","2024-12","the quiet years","DC-area years, few pitches"],
   ["2025-01","2025-07","the hunt","ramps up and peaks — the search ends at the Verkada sign, Jul 9 ’25"],
   ["2025-09","2026-02","the lull","signed and heads-down; recruiters go quiet"],
-  ["2026-03","2026-09","the AI wave","ex-Verkada visibility + the Bay-Area in-office AI market"],
+  ["2026-03","2026-09","the AI wave","Verkada on my profile + the Bay-Area in-office AI market"],
 ];
 const mk = iso => QBIN ? iso.slice(0,4)+"-Q"+Math.ceil(+iso.slice(5,7)/3) : iso.slice(0,7);
 let QBIN = matchMedia('(max-width: 700px)').matches;
